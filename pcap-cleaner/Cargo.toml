@@ -1,0 +1,47 @@
+[package]
+name = "pcap-cleaner"
+version = "0.1.0"
+edition = "2024"
+authors = ["Vincent Peng"]
+description = "Streaming 802.11 pcapng cleaner/mutator with a YAML rule DSL"
+license = "GPLv2"
+
+[[bin]]
+name = "pcap-cleaner"
+path = "src/main.rs"
+
+[dependencies]
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# Pure-Rust pcapng streaming parser (zero-copy, no libpcap)
+pcap-parser = { version = "0.16", features = ["data"] }
+
+# YAML rule deserialization
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+
+# MAC address parsing/formatting in rule files
+# (lightweight; avoids reinventing aa:bb:cc:dd:ee:ff parsing)
+macaddr = { version = "1.0", features = ["serde_std"] }
+
+# CRC32 (Ethernet / ISO-HDLC) for FCS recalculation
+crc32fast = "1.4"
+
+# Byte-order helpers for RadioTap / 802.11 little-endian fields
+byteorder = "1.5"
+
+# Logging (stderr; never pollutes stdout pipe)
+log = "0.4"
+env_logger = "0.11"
+
+# Error handling
+thiserror = "1"
+anyhow = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+strip = "symbols"

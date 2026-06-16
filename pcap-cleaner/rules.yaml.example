@@ -1,0 +1,19 @@
+rules:
+  - name: drop-by-ssid-some-wifi-2-4g
+    weight: 6
+    match:
+      ssid: "SOME_WiFi_2.4GHz"
+    actions:
+      - { type: drop }
+  - name: drop-by-ssid-some-wifi-5g
+    weight: 7
+    match:
+      ssid: "SOME_WiFi_5GHz"
+    actions:
+      - { type: drop }
+  - name: drop-deadbeef1111
+    weight: 20
+    match:
+      bssid: "de:ad:be:ef:11:11"
+    actions:
+      - { type: drop }
